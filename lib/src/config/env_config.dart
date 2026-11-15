@@ -84,5 +84,12 @@ class EnvConfig {
     defaultValue: 'https://wreadom-images.smenaria2.workers.dev',
   );
 
+  /// WhatsApp publishing bot number, digits with country code (not a secret).
+  /// Empty hides the connect button ("coming soon").
+  static const String whatsappBotNumber = String.fromEnvironment(
+    'WHATSAPP_BOT_NUMBER',
+    defaultValue: '',
+  );
+
   // Add other sensitive values here only as dart-define keys, not defaults.
 }

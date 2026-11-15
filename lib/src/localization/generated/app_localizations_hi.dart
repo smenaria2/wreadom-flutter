@@ -3875,4 +3875,62 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pressBackAgainToExit => 'बाहर निकलने के लिए फिर से बैक दबाएँ';
+
+  @override
+  String get whatsappSettingsTitle => 'WhatsApp से प्रकाशन';
+
+  @override
+  String get whatsappSettingsIntro =>
+      'अपनी कहानी, कविता या लेख WhatsApp पर भेजें या फ़ॉरवर्ड करें — रीडम् बॉट उसे ड्राफ़्ट में सहेजकर प्रकाशित करने में मदद करेगा।';
+
+  @override
+  String get whatsappLinkedNumber => 'जुड़ा हुआ नंबर';
+
+  @override
+  String whatsappLinkedSince(String date) {
+    return '$date से जुड़ा';
+  }
+
+  @override
+  String get whatsappNotLinked => 'कोई नंबर नहीं जुड़ा';
+
+  @override
+  String get whatsappConnectSteps =>
+      '1. बटन दबाएँ — WhatsApp में \"जोड़ें\" लिखा संदेश खुलेगा, उसे भेजें।\n2. बॉट एक लिंक भेजेगा। उसे खोलें और इसी खाते से पुष्टि करें।';
+
+  @override
+  String get whatsappConnectButton => 'WhatsApp जोड़ें';
+
+  @override
+  String get whatsappOpenButton => 'WhatsApp खोलें';
+
+  @override
+  String get whatsappRemoveButton => 'नंबर हटाएँ';
+
+  @override
+  String get whatsappRemoveTitle => 'WhatsApp नंबर हटाएँ?';
+
+  @override
+  String get whatsappRemoveMessage =>
+      'इसके बाद इस नंबर से रीडम् पर प्रकाशित नहीं कर सकेंगे। आपकी रचनाएँ और ड्राफ़्ट सुरक्षित रहेंगे। आप कभी भी फिर से जोड़ सकते हैं।';
+
+  @override
+  String get whatsappRemoved => 'WhatsApp नंबर हटा दिया गया';
+
+  @override
+  String get whatsappRemoveFailed =>
+      'नंबर हटाया नहीं जा सका। कृपया फिर कोशिश करें।';
+
+  @override
+  String get whatsappComingSoon => 'WhatsApp से प्रकाशन जल्द आ रहा है।';
+
+  @override
+  String get whatsappDisclosure =>
+      'नंबर जोड़ने पर वह आपके खाते में सहेजा जाता है और संदेश Meta (WhatsApp) के ज़रिए आते-जाते हैं।';
+
+  @override
+  String get whatsappPrivacyLink => 'गोपनीयता नीति';
+
+  @override
+  String get whatsappTermsLink => 'उपयोग की शर्तें';
 }

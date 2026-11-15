@@ -6816,6 +6816,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Press back again to exit'**
   String get pressBackAgainToExit;
+
+  /// No description provided for @whatsappSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish from WhatsApp'**
+  String get whatsappSettingsTitle;
+
+  /// No description provided for @whatsappSettingsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Send or forward your story, poem or article on WhatsApp and the Wreadom bot saves it as a draft and helps you publish it.'**
+  String get whatsappSettingsIntro;
+
+  /// No description provided for @whatsappLinkedNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked number'**
+  String get whatsappLinkedNumber;
+
+  /// No description provided for @whatsappLinkedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked on {date}'**
+  String whatsappLinkedSince(String date);
+
+  /// No description provided for @whatsappNotLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'No number linked'**
+  String get whatsappNotLinked;
+
+  /// No description provided for @whatsappConnectSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Tap the button. WhatsApp opens with the message \"जोड़ें\" — send it.\n2. The bot replies with a link. Open it and confirm with this account.'**
+  String get whatsappConnectSteps;
+
+  /// No description provided for @whatsappConnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect WhatsApp'**
+  String get whatsappConnectButton;
+
+  /// No description provided for @whatsappOpenButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Open WhatsApp'**
+  String get whatsappOpenButton;
+
+  /// No description provided for @whatsappRemoveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove number'**
+  String get whatsappRemoveButton;
+
+  /// No description provided for @whatsappRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove WhatsApp number?'**
+  String get whatsappRemoveTitle;
+
+  /// No description provided for @whatsappRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer be able to publish from this number. Your works and drafts stay safe, and you can link again any time.'**
+  String get whatsappRemoveMessage;
+
+  /// No description provided for @whatsappRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp number removed'**
+  String get whatsappRemoved;
+
+  /// No description provided for @whatsappRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove the number. Please try again.'**
+  String get whatsappRemoveFailed;
+
+  /// No description provided for @whatsappComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing from WhatsApp is coming soon.'**
+  String get whatsappComingSoon;
+
+  /// No description provided for @whatsappDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'When you link a number it is saved to your account, and messages pass through Meta (WhatsApp).'**
+  String get whatsappDisclosure;
+
+  /// No description provided for @whatsappPrivacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get whatsappPrivacyLink;
+
+  /// No description provided for @whatsappTermsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get whatsappTermsLink;
 }
 
 class _AppLocalizationsDelegate

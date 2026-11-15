@@ -1646,5 +1646,22 @@
   "supportStripTitle": "क्या आपको {name} का लेखन पसंद आ रहा है?",
   "@supportStripTitle": {"placeholders": {"name": {"type": "String"}}},
   "supportOnlyYouInfo": "अभी यह केवल आपको दिख रहा है। लेखक द्वारा पुष्टि करते ही आपका नाम सभी को दिखेगा।",
-  "pressBackAgainToExit": "बाहर निकलने के लिए फिर से बैक दबाएँ"
+  "pressBackAgainToExit": "बाहर निकलने के लिए फिर से बैक दबाएँ",
+  "whatsappSettingsTitle": "WhatsApp से प्रकाशन",
+  "whatsappSettingsIntro": "अपनी कहानी, कविता या लेख WhatsApp पर भेजें या फ़ॉरवर्ड करें — रीडम् बॉट उसे ड्राफ़्ट में सहेजकर प्रकाशित करने में मदद करेगा।",
+  "whatsappLinkedNumber": "जुड़ा हुआ नंबर",
+  "whatsappLinkedSince": "{date} से जुड़ा",
+  "whatsappNotLinked": "कोई नंबर नहीं जुड़ा",
+  "whatsappConnectSteps": "1. बटन दबाएँ — WhatsApp में \"जोड़ें\" लिखा संदेश खुलेगा, उसे भेजें।\n2. बॉट एक लिंक भेजेगा। उसे खोलें और इसी खाते से पुष्टि करें।",
+  "whatsappConnectButton": "WhatsApp जोड़ें",
+  "whatsappOpenButton": "WhatsApp खोलें",
+  "whatsappRemoveButton": "नंबर हटाएँ",
+  "whatsappRemoveTitle": "WhatsApp नंबर हटाएँ?",
+  "whatsappRemoveMessage": "इसके बाद इस नंबर से रीडम् पर प्रकाशित नहीं कर सकेंगे। आपकी रचनाएँ और ड्राफ़्ट सुरक्षित रहेंगे। आप कभी भी फिर से जोड़ सकते हैं।",
+  "whatsappRemoved": "WhatsApp नंबर हटा दिया गया",
+  "whatsappRemoveFailed": "नंबर हटाया नहीं जा सका। कृपया फिर कोशिश करें।",
+  "whatsappComingSoon": "WhatsApp से प्रकाशन जल्द आ रहा है।",
+  "whatsappDisclosure": "नंबर जोड़ने पर वह आपके खाते में सहेजा जाता है और संदेश Meta (WhatsApp) के ज़रिए आते-जाते हैं।",
+  "whatsappPrivacyLink": "गोपनीयता नीति",
+  "whatsappTermsLink": "उपयोग की शर्तें"
 }

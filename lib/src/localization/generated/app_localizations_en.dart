@@ -3845,4 +3845,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pressBackAgainToExit => 'Press back again to exit';
+
+  @override
+  String get whatsappSettingsTitle => 'Publish from WhatsApp';
+
+  @override
+  String get whatsappSettingsIntro =>
+      'Send or forward your story, poem or article on WhatsApp and the Wreadom bot saves it as a draft and helps you publish it.';
+
+  @override
+  String get whatsappLinkedNumber => 'Linked number';
+
+  @override
+  String whatsappLinkedSince(String date) {
+    return 'Linked on $date';
+  }
+
+  @override
+  String get whatsappNotLinked => 'No number linked';
+
+  @override
+  String get whatsappConnectSteps =>
+      '1. Tap the button. WhatsApp opens with the message \"जोड़ें\" — send it.\n2. The bot replies with a link. Open it and confirm with this account.';
+
+  @override
+  String get whatsappConnectButton => 'Connect WhatsApp';
+
+  @override
+  String get whatsappOpenButton => 'Open WhatsApp';
+
+  @override
+  String get whatsappRemoveButton => 'Remove number';
+
+  @override
+  String get whatsappRemoveTitle => 'Remove WhatsApp number?';
+
+  @override
+  String get whatsappRemoveMessage =>
+      'You will no longer be able to publish from this number. Your works and drafts stay safe, and you can link again any time.';
+
+  @override
+  String get whatsappRemoved => 'WhatsApp number removed';
+
+  @override
+  String get whatsappRemoveFailed =>
+      'Could not remove the number. Please try again.';
+
+  @override
+  String get whatsappComingSoon => 'Publishing from WhatsApp is coming soon.';
+
+  @override
+  String get whatsappDisclosure =>
+      'When you link a number it is saved to your account, and messages pass through Meta (WhatsApp).';
+
+  @override
+  String get whatsappPrivacyLink => 'Privacy Policy';
+
+  @override
+  String get whatsappTermsLink => 'Terms of Use';
 }
