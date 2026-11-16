@@ -381,100 +381,168 @@ class HomeBooksScreen extends ConsumerWidget {
   }
 }
 
-// Hero Banner
-class _HomeBannerStrip extends StatelessWidget {
+// Hero Banner: up to [maxHomeBanners] active banners, newest first, swiped like
+// the Agaaz topics (same limit on the web and in the admin panel).
+const int maxHomeBanners = 5;
+
+class _HomeBannerStrip extends StatefulWidget {
   const _HomeBannerStrip({required this.bannersAsync});
 
   final AsyncValue<List<HomeBanner>> bannersAsync;
 
   @override
+  State<_HomeBannerStrip> createState() => _HomeBannerStripState();
+}
+
+class _HomeBannerStripState extends State<_HomeBannerStrip> {
+  final PageController _pageController = PageController();
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return bannersAsync.maybeWhen(
-      data: (banners) {
+    return widget.bannersAsync.maybeWhen(
+      data: (all) {
+        final banners = all.take(maxHomeBanners).toList();
         if (banners.isEmpty) return const SizedBox.shrink();
-        final banner = banners.first;
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: () => Navigator.of(context).pushNamed(
-              AppRoutes.homeBanner,
-              arguments: HomeBannerArguments(banner: banner),
-            ),
-            child: Ink(
+        if (banners.length == 1) return _HomeBannerCard(banner: banners.first);
+        return Column(
+          children: [
+            SizedBox(
               height: 112,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: Theme.of(context).colorScheme.primaryContainer,
-                image: banner.coverImageUrl.isEmpty
-                    ? null
-                    : DecorationImage(
-                        image: CachedNetworkImageProvider(banner.coverImageUrl),
-                        fit: BoxFit.cover,
-                      ),
-              ),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  gradient: LinearGradient(
-                    colors: [
-                      Colors.black.withValues(alpha: 0.88),
-                      Colors.black.withValues(alpha: 0.35),
-                    ],
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              banner.title,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 16,
-                              ),
-                            ),
-                            if (banner.subtitle.trim().isNotEmpty) ...[
-                              const SizedBox(height: 4),
-                              Text(
-                                banner.subtitle,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.86),
-                                  fontSize: 12,
-                                  height: 1.25,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      const Icon(
-                        Icons.chevron_right_rounded,
-                        color: Colors.white,
-                      ),
-                    ],
-                  ),
-                ),
+              child: PageView.builder(
+                controller: _pageController,
+                itemCount: banners.length,
+                onPageChanged: (_) => AppHaptics.selection(),
+                itemBuilder: (context, index) =>
+                    _HomeBannerCard(banner: banners[index]),
               ),
             ),
-          ),
+            const SizedBox(height: 8),
+            AnimatedBuilder(
+              animation: _pageController,
+              builder: (context, _) {
+                final page = _pageController.hasClients
+                    ? _pageController.page ?? 0.0
+                    : 0.0;
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(banners.length, (index) {
+                    final strength = 1.0 - (page - index).abs().clamp(0.0, 1.0);
+                    return Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      height: 6,
+                      width: 6 + (10 * strength),
+                      decoration: BoxDecoration(
+                        color: Color.lerp(
+                          Theme.of(
+                            context,
+                          ).colorScheme.primary.withValues(alpha: 0.2),
+                          Theme.of(context).colorScheme.primary,
+                          strength,
+                        ),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    );
+                  }),
+                );
+              },
+            ),
+          ],
         );
       },
       loading: () => const _HomeBannerFogPlaceholder(),
       orElse: () => const SizedBox.shrink(),
+    );
+  }
+}
+
+class _HomeBannerCard extends StatelessWidget {
+  const _HomeBannerCard({required this.banner});
+
+  final HomeBanner banner;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => Navigator.of(context).pushNamed(
+          AppRoutes.homeBanner,
+          arguments: HomeBannerArguments(banner: banner),
+        ),
+        child: Ink(
+          height: 112,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            color: Theme.of(context).colorScheme.primaryContainer,
+            image: banner.coverImageUrl.isEmpty
+                ? null
+                : DecorationImage(
+                    image: CachedNetworkImageProvider(banner.coverImageUrl),
+                    fit: BoxFit.cover,
+                  ),
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              gradient: LinearGradient(
+                colors: [
+                  Colors.black.withValues(alpha: 0.88),
+                  Colors.black.withValues(alpha: 0.35),
+                ],
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          banner.title,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 16,
+                          ),
+                        ),
+                        if (banner.subtitle.trim().isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            banner.subtitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.86),
+                              fontSize: 12,
+                              height: 1.25,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  const Icon(Icons.chevron_right_rounded, color: Colors.white),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
