@@ -3869,7 +3869,7 @@ class AppLocalizationsEn extends AppLocalizations {
       '1. Tap the button. WhatsApp opens with the message \"जोड़ें\" — send it.\n2. The bot replies with a link. Open it and confirm with this account.';
 
   @override
-  String get whatsappConnectButton => 'Connect WhatsApp';
+  String get whatsappConnectButton => 'Open chat with bot';
 
   @override
   String get whatsappOpenButton => 'Open WhatsApp';
@@ -3903,4 +3903,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsappTermsLink => 'Terms of Use';
+
+  @override
+  String get whatsappAddNumber => 'Add WhatsApp number';
+
+  @override
+  String get whatsappLinkButton => 'Link';
+
+  @override
+  String get whatsappUnlinkButton => 'Unlink';
+
+  @override
+  String get whatsappLinkScreenTitle => 'Link WhatsApp';
+
+  @override
+  String whatsappLinkFor(String name) {
+    return 'Link WhatsApp to $name';
+  }
+
+  @override
+  String get whatsappLinkNumberLabel => 'This number will be linked';
+
+  @override
+  String get whatsappLinkWarning =>
+      'Continue only if you just messaged Wreadom on WhatsApp from this same number. If someone sent you this link, close it.';
+
+  @override
+  String get whatsappLinkConsent =>
+      'I agree that this WhatsApp number is saved to my Wreadom account and Wreadom may message me on it about my writing and account.';
+
+  @override
+  String get whatsappLinkConfirm => 'Link number';
+
+  @override
+  String get whatsappLinkDoneTitle => 'Account linked';
+
+  @override
+  String whatsappLinkDoneMessage(String last4) {
+    return 'WhatsApp number ••$last4 is now linked to your account. Return to WhatsApp — the bot has sent you the next step.';
+  }
+
+  @override
+  String get whatsappLinkReturn => 'Return to WhatsApp';
+
+  @override
+  String get whatsappLinkInvalidTitle => 'Link not valid';
+
+  @override
+  String get whatsappLinkInvalidHint =>
+      'Send any message to the WhatsApp bot to get a new link.';
+
+  @override
+  String get whatsappLinkNotAllowedTitle => 'Coming soon';
+
+  @override
+  String get whatsappLinkNotAllowed =>
+      'Publishing from WhatsApp is open to selected writers for now.';
+
+  @override
+  String get whatsappLinkElsewhereTitle =>
+      'This number is linked to another account';
+
+  @override
+  String whatsappLinkElsewhere(String last4) {
+    return 'WhatsApp number ••$last4 is already linked to another Wreadom account. One number can have only one account.\n\nTo link it here, first send \"अनलिंक\" from that number on WhatsApp, then get a new link.';
+  }
+
+  @override
+  String get whatsappLinkHasOtherTitle => 'A number is already linked';
+
+  @override
+  String whatsappLinkHasOther(String oldLast4, String newLast4) {
+    return 'WhatsApp number ••$oldLast4 is already linked to your Wreadom account. One account can have only one number.\n\nTo link the new number ••$newLast4, unlink the old one first.';
+  }
+
+  @override
+  String whatsappLinkUnlinkOld(String last4) {
+    return 'Unlink old number ••$last4';
+  }
+
+  @override
+  String get whatsappLinkKeepOld => 'Keep old number';
+
+  @override
+  String get whatsappLinkKeptOldTitle => 'Old number stays linked';
+
+  @override
+  String whatsappLinkKeptOld(String oldLast4, String newLast4) {
+    return 'Number ••$oldLast4 stays linked to your account. The new number ••$newLast4 was not linked.';
+  }
+
+  @override
+  String get whatsappLinkProblemTitle => 'Something went wrong';
+
+  @override
+  String get whatsappLinkCheckFailed =>
+      'Could not check this link. Please try again.';
+
+  @override
+  String get whatsappLinkFailed =>
+      'Could not link the account. Please try again.';
 }

@@ -6856,7 +6856,7 @@ abstract class AppLocalizations {
   /// No description provided for @whatsappConnectButton.
   ///
   /// In en, this message translates to:
-  /// **'Connect WhatsApp'**
+  /// **'Open chat with bot'**
   String get whatsappConnectButton;
 
   /// No description provided for @whatsappOpenButton.
@@ -6918,6 +6918,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms of Use'**
   String get whatsappTermsLink;
+
+  /// No description provided for @whatsappAddNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add WhatsApp number'**
+  String get whatsappAddNumber;
+
+  /// No description provided for @whatsappLinkButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get whatsappLinkButton;
+
+  /// No description provided for @whatsappUnlinkButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get whatsappUnlinkButton;
+
+  /// No description provided for @whatsappLinkScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link WhatsApp'**
+  String get whatsappLinkScreenTitle;
+
+  /// No description provided for @whatsappLinkFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Link WhatsApp to {name}'**
+  String whatsappLinkFor(String name);
+
+  /// No description provided for @whatsappLinkNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This number will be linked'**
+  String get whatsappLinkNumberLabel;
+
+  /// No description provided for @whatsappLinkWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue only if you just messaged Wreadom on WhatsApp from this same number. If someone sent you this link, close it.'**
+  String get whatsappLinkWarning;
+
+  /// No description provided for @whatsappLinkConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that this WhatsApp number is saved to my Wreadom account and Wreadom may message me on it about my writing and account.'**
+  String get whatsappLinkConsent;
+
+  /// No description provided for @whatsappLinkConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Link number'**
+  String get whatsappLinkConfirm;
+
+  /// No description provided for @whatsappLinkDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account linked'**
+  String get whatsappLinkDoneTitle;
+
+  /// No description provided for @whatsappLinkDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp number ••{last4} is now linked to your account. Return to WhatsApp — the bot has sent you the next step.'**
+  String whatsappLinkDoneMessage(String last4);
+
+  /// No description provided for @whatsappLinkReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to WhatsApp'**
+  String get whatsappLinkReturn;
+
+  /// No description provided for @whatsappLinkInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link not valid'**
+  String get whatsappLinkInvalidTitle;
+
+  /// No description provided for @whatsappLinkInvalidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send any message to the WhatsApp bot to get a new link.'**
+  String get whatsappLinkInvalidHint;
+
+  /// No description provided for @whatsappLinkNotAllowedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get whatsappLinkNotAllowedTitle;
+
+  /// No description provided for @whatsappLinkNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing from WhatsApp is open to selected writers for now.'**
+  String get whatsappLinkNotAllowed;
+
+  /// No description provided for @whatsappLinkElsewhereTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is linked to another account'**
+  String get whatsappLinkElsewhereTitle;
+
+  /// No description provided for @whatsappLinkElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp number ••{last4} is already linked to another Wreadom account. One number can have only one account.\n\nTo link it here, first send \"अनलिंक\" from that number on WhatsApp, then get a new link.'**
+  String whatsappLinkElsewhere(String last4);
+
+  /// No description provided for @whatsappLinkHasOtherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A number is already linked'**
+  String get whatsappLinkHasOtherTitle;
+
+  /// No description provided for @whatsappLinkHasOther.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp number ••{oldLast4} is already linked to your Wreadom account. One account can have only one number.\n\nTo link the new number ••{newLast4}, unlink the old one first.'**
+  String whatsappLinkHasOther(String oldLast4, String newLast4);
+
+  /// No description provided for @whatsappLinkUnlinkOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink old number ••{last4}'**
+  String whatsappLinkUnlinkOld(String last4);
+
+  /// No description provided for @whatsappLinkKeepOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep old number'**
+  String get whatsappLinkKeepOld;
+
+  /// No description provided for @whatsappLinkKeptOldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Old number stays linked'**
+  String get whatsappLinkKeptOldTitle;
+
+  /// No description provided for @whatsappLinkKeptOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Number ••{oldLast4} stays linked to your account. The new number ••{newLast4} was not linked.'**
+  String whatsappLinkKeptOld(String oldLast4, String newLast4);
+
+  /// No description provided for @whatsappLinkProblemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get whatsappLinkProblemTitle;
+
+  /// No description provided for @whatsappLinkCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check this link. Please try again.'**
+  String get whatsappLinkCheckFailed;
+
+  /// No description provided for @whatsappLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not link the account. Please try again.'**
+  String get whatsappLinkFailed;
 }
 
 class _AppLocalizationsDelegate

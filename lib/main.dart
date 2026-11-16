@@ -814,6 +814,22 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   void _handleUri(Uri uri) {
     if (_isDuplicateDeepLink(uri)) return;
+
+    // WhatsApp account linking: finish it here with the signed-in account
+    // (checked before `open=web`, which older versions follow to the browser).
+    final whatsAppToken = AppLinkHelper.whatsAppLinkToken(uri);
+    if (whatsAppToken != null) {
+      debugPrint('Handling deep link: WhatsApp account linking');
+      _pendingNavigation.setTarget(
+        RouteSettings(
+          name: AppRoutes.whatsAppLink,
+          arguments: WhatsAppLinkArguments(token: whatsAppToken),
+        ),
+      );
+      _drainPendingDeepLinkTarget();
+      return;
+    }
+
     debugPrint('Handling deep link: $uri');
 
     if (AppLinkHelper.wantsExternalWeb(uri)) {

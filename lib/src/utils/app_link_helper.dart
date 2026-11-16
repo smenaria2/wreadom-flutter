@@ -114,6 +114,28 @@ class AppLinkHelper {
   static String dailyTopic(String topicId) =>
       _entityLink(['daily-topic', topicId]);
 
+  /// Path of the WhatsApp bot's account-linking page
+  /// (`https://wreadom.in/whatsapp-link?t=<token>&open=web`).
+  static const whatsAppLinkPath = '/whatsapp-link';
+
+  /// The one-time token of a WhatsApp account-linking link, or null.
+  ///
+  /// The bot keeps `open=web` on this link so older app versions hand it to
+  /// the browser; this version checks it first and links in the app instead.
+  static String? whatsAppLinkToken(Uri uri) {
+    final isWeb = uri.scheme == 'http' || uri.scheme == 'https';
+    final h = uri.host.toLowerCase();
+    if (!isWeb || (h != host && h != wwwHost)) return null;
+    var path = uri.path;
+    while (path.length > 1 && path.endsWith('/')) {
+      path = path.substring(0, path.length - 1);
+    }
+    if (path.toLowerCase() != whatsAppLinkPath) return null;
+    final token = uri.queryParameters['t']?.trim() ?? '';
+    if (token.isEmpty || token.length > 100) return null;
+    return token;
+  }
+
   /// True for wreadom.in web links that explicitly ask to open in a browser
   /// (`?open=web`) instead of inside the app.
   static bool wantsExternalWeb(Uri uri) {

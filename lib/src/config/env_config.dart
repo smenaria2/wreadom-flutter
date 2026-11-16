@@ -85,10 +85,11 @@ class EnvConfig {
   );
 
   /// WhatsApp publishing bot number, digits with country code (not a secret).
-  /// Empty hides the connect button ("coming soon").
+  /// Defaults to the live bot number so a build without the define still
+  /// shows the "open chat with bot" button; an empty define hides it.
   static const String whatsappBotNumber = String.fromEnvironment(
     'WHATSAPP_BOT_NUMBER',
-    defaultValue: '',
+    defaultValue: '918209975752',
   );
 
   // Add other sensitive values here only as dart-define keys, not defaults.

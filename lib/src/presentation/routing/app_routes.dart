@@ -33,4 +33,5 @@ class AppRoutes {
   static const leaderboard = '/leaderboard';
   static const about = '/about';
   static const notFound = '/not-found';
+  static const whatsAppLink = '/whatsapp-link-confirm';
 }

@@ -11,6 +11,7 @@ import '../presentation/routing/app_router.dart';
 import '../presentation/routing/app_routes.dart';
 import '../presentation/routing/writer_pad_mode.dart';
 import 'audio_metadata_reader.dart';
+import 'shared_content_filter.dart';
 
 typedef SharedRouteTargetHandler = void Function(RouteSettings target);
 
@@ -23,11 +24,17 @@ class SharingIntentHandler {
   List<SharedMediaFile>? _initialMedia;
   static const int _maxSharedAudioBytes = 10 * 1024 * 1024;
 
+  /// Drops wreadom.in link opens, which the plugin also reports as shares.
+  static List<SharedMediaFile> _realShares(List<SharedMediaFile> files) =>
+      files.where((file) => !isAppDeepLinkShare(file.path)).toList();
+
   Future<bool> hasInitialShare() async {
     final cached = _initialMedia;
     if (cached != null) return cached.isNotEmpty;
     try {
-      final files = await ReceiveSharingIntent.instance.getInitialMedia();
+      final files = _realShares(
+        await ReceiveSharingIntent.instance.getInitialMedia(),
+      );
       _initialMedia = files;
       return files.isNotEmpty;
     } catch (error) {
@@ -47,7 +54,8 @@ class SharingIntentHandler {
 
     // 1. Handle sharing when app is running in background/foreground
     _intentSub = ReceiveSharingIntent.instance.getMediaStream().listen(
-      (List<SharedMediaFile> files) {
+      (List<SharedMediaFile> received) {
+        final files = _realShares(received);
         if (files.isNotEmpty) {
           _handleSharedFiles(navigatorKey, files, onSharedTarget);
         }
@@ -62,7 +70,7 @@ class SharingIntentHandler {
     // 2. Handle sharing when app is opened from terminated state
     final initialMediaFuture = _initialMedia != null
         ? Future<List<SharedMediaFile>>.value(_initialMedia!)
-        : ReceiveSharingIntent.instance.getInitialMedia();
+        : ReceiveSharingIntent.instance.getInitialMedia().then(_realShares);
     initialMediaFuture
         .then((List<SharedMediaFile> files) {
           if (files.isNotEmpty) {

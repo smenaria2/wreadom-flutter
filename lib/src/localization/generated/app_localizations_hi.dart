@@ -3899,7 +3899,7 @@ class AppLocalizationsHi extends AppLocalizations {
       '1. बटन दबाएँ — WhatsApp में \"जोड़ें\" लिखा संदेश खुलेगा, उसे भेजें।\n2. बॉट एक लिंक भेजेगा। उसे खोलें और इसी खाते से पुष्टि करें।';
 
   @override
-  String get whatsappConnectButton => 'WhatsApp जोड़ें';
+  String get whatsappConnectButton => 'बॉट से चैट खोलें';
 
   @override
   String get whatsappOpenButton => 'WhatsApp खोलें';
@@ -3933,4 +3933,102 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get whatsappTermsLink => 'उपयोग की शर्तें';
+
+  @override
+  String get whatsappAddNumber => 'WhatsApp नंबर जोड़ें';
+
+  @override
+  String get whatsappLinkButton => 'जोड़ें';
+
+  @override
+  String get whatsappUnlinkButton => 'हटाएँ';
+
+  @override
+  String get whatsappLinkScreenTitle => 'WhatsApp जोड़ें';
+
+  @override
+  String whatsappLinkFor(String name) {
+    return 'WhatsApp को $name से जोड़ें';
+  }
+
+  @override
+  String get whatsappLinkNumberLabel => 'यह नंबर जोड़ा जाएगा';
+
+  @override
+  String get whatsappLinkWarning =>
+      'केवल तभी आगे बढ़ें जब आपने अभी-अभी इसी नंबर से रीडम् को WhatsApp किया हो। अगर किसी ने आपको यह लिंक भेजा है, तो इसे बंद कर दें।';
+
+  @override
+  String get whatsappLinkConsent =>
+      'मैं सहमत हूँ कि यह WhatsApp नंबर मेरे रीडम् खाते में सहेजा जाए और रीडम् इस पर मेरी रचनाओं व खाते से जुड़े संदेश भेज सके।';
+
+  @override
+  String get whatsappLinkConfirm => 'नंबर जोड़ें';
+
+  @override
+  String get whatsappLinkDoneTitle => 'खाता जुड़ गया';
+
+  @override
+  String whatsappLinkDoneMessage(String last4) {
+    return 'WhatsApp नंबर ••$last4 अब आपके खाते से जुड़ा है। WhatsApp पर लौटें — अगला संदेश वहाँ भेज दिया गया है।';
+  }
+
+  @override
+  String get whatsappLinkReturn => 'WhatsApp पर लौटें';
+
+  @override
+  String get whatsappLinkInvalidTitle => 'लिंक मान्य नहीं';
+
+  @override
+  String get whatsappLinkInvalidHint =>
+      'WhatsApp बॉट को कोई भी संदेश भेजें, नया लिंक मिल जाएगा।';
+
+  @override
+  String get whatsappLinkNotAllowedTitle => 'जल्द आ रहा है';
+
+  @override
+  String get whatsappLinkNotAllowed =>
+      'रीडम् WhatsApp प्रकाशक अभी कुछ चुने हुए लेखकों के लिए ही खुला है।';
+
+  @override
+  String get whatsappLinkElsewhereTitle => 'यह नंबर दूसरे खाते से जुड़ा है';
+
+  @override
+  String whatsappLinkElsewhere(String last4) {
+    return 'WhatsApp नंबर ••$last4 पहले से किसी दूसरे रीडम् खाते से जुड़ा है। एक नंबर पर केवल एक खाता हो सकता है।\n\nइसे इस खाते से जोड़ने के लिए पहले उसी नंबर से WhatsApp पर \"अनलिंक\" भेजें, फिर नया लिंक लें।';
+  }
+
+  @override
+  String get whatsappLinkHasOtherTitle => 'इस खाते से पहले से एक नंबर जुड़ा है';
+
+  @override
+  String whatsappLinkHasOther(String oldLast4, String newLast4) {
+    return 'आपके रीडम् खाते से WhatsApp नंबर ••$oldLast4 पहले से जुड़ा है। एक खाते से केवल एक नंबर जुड़ सकता है।\n\nनया नंबर ••$newLast4 जोड़ने के लिए पहले पुराना नंबर अनलिंक करें।';
+  }
+
+  @override
+  String whatsappLinkUnlinkOld(String last4) {
+    return 'पुराना नंबर ••$last4 अनलिंक करें';
+  }
+
+  @override
+  String get whatsappLinkKeepOld => 'पुराना नंबर रखें';
+
+  @override
+  String get whatsappLinkKeptOldTitle => 'पुराना नंबर जुड़ा रहेगा';
+
+  @override
+  String whatsappLinkKeptOld(String oldLast4, String newLast4) {
+    return 'आपके खाते से नंबर ••$oldLast4 ही जुड़ा रहेगा। नया नंबर ••$newLast4 नहीं जोड़ा गया।';
+  }
+
+  @override
+  String get whatsappLinkProblemTitle => 'समस्या';
+
+  @override
+  String get whatsappLinkCheckFailed =>
+      'लिंक की जाँच नहीं हो सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get whatsappLinkFailed => 'खाता नहीं जुड़ सका। कृपया फिर कोशिश करें।';
 }

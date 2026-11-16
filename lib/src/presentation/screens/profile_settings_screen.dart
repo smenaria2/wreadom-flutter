@@ -154,6 +154,9 @@ class _ProfileSettingsScreenState extends ConsumerState<ProfileSettingsScreen> {
               ),
               const SizedBox(height: 20),
               SupportSettingsSection(key: _supportKey, userId: user.id),
+              const SizedBox(height: 12),
+              // Own actions (link / unlink sheet); not part of Save Settings.
+              WhatsAppSettingsSection(userId: user.id),
               const SizedBox(height: 20),
               if (notificationSettings != null) ...[
                 _NotificationPreferencesSection(
@@ -182,8 +185,6 @@ class _ProfileSettingsScreenState extends ConsumerState<ProfileSettingsScreen> {
                     : Text(l10n.saveSettings),
               ),
               const SizedBox(height: 24),
-              // Own actions (connect / remove); not part of Save Settings.
-              WhatsAppSettingsSection(userId: user.id),
             ],
           );
         },

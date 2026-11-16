@@ -18,7 +18,8 @@ Widget _app(Widget child, {Locale locale = const Locale('en')}) => MaterialApp(
     );
 
 void main() {
-  testWidgets('shows the linked number and a remove button', (tester) async {
+  testWidgets('linked: row shows the number and Unlink; sheet has details',
+      (tester) async {
     final db = FakeFirebaseFirestore();
     await db.doc('users/u1/private/account').set({
       'whatsapp': {
@@ -28,17 +29,33 @@ void main() {
       },
     });
 
-    await tester.pumpWidget(_app(WhatsAppSettingsSection(userId: 'u1', firestore: db)));
+    await tester.pumpWidget(
+        _app(WhatsAppSettingsSection(userId: 'u1', firestore: db)));
     await tester.pumpAndSettle();
 
     expect(find.text('Publish from WhatsApp'), findsOneWidget);
     expect(find.text('+919876543210'), findsOneWidget);
+    expect(find.byKey(const Key('whatsapp-unlink')), findsOneWidget);
+    expect(find.byKey(const Key('whatsapp-link')), findsNothing);
+    // Details live in the sheet, not on the page.
+    expect(find.byKey(const Key('whatsapp-remove')), findsNothing);
+    expect(find.text('Privacy Policy'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('whatsapp-unlink')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('whatsapp-linked-number')), findsOneWidget);
     expect(find.byKey(const Key('whatsapp-remove')), findsOneWidget);
     expect(find.text('Privacy Policy'), findsOneWidget);
     expect(find.text('Terms of Use'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('whatsapp-remove')));
+    await tester.pumpAndSettle();
+    expect(find.text('Remove WhatsApp number?'), findsOneWidget);
   });
 
-  testWidgets('not linked: explains how to connect (Hindi)', (tester) async {
+  testWidgets('not linked (Hindi): Add number + Link; sheet opens bot chat',
+      (tester) async {
     final db = FakeFirebaseFirestore();
 
     await tester.pumpWidget(_app(
@@ -47,18 +64,43 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
+    expect(find.text('WhatsApp नंबर जोड़ें'), findsOneWidget);
+    expect(find.byKey(const Key('whatsapp-link')), findsOneWidget);
+    expect(find.byKey(const Key('whatsapp-unlink')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('whatsapp-link')));
+    await tester.pumpAndSettle();
+
     expect(find.text('कोई नंबर नहीं जुड़ा'), findsOneWidget);
+    // Built-in default bot number: the chat button is always offered.
+    expect(find.byKey(const Key('whatsapp-connect')), findsOneWidget);
+    expect(find.text('बॉट से चैट खोलें'), findsOneWidget);
     expect(find.byKey(const Key('whatsapp-remove')), findsNothing);
-    // No WHATSAPP_BOT_NUMBER define in tests: the connect button is hidden.
-    expect(find.byKey(const Key('whatsapp-connect')), findsNothing);
-    expect(find.text('WhatsApp से प्रकाशन जल्द आ रहा है।'), findsOneWidget);
   });
 
-  testWidgets('falls back to the masked number when only last4 is stored', (tester) async {
+  testWidgets('no bot number: sheet says coming soon instead of a button',
+      (tester) async {
     final db = FakeFirebaseFirestore();
-    await db.doc('users/u3/private/account').set({'whatsapp': {'last4': '0029'}});
 
-    await tester.pumpWidget(_app(WhatsAppSettingsSection(userId: 'u3', firestore: db)));
+    await tester.pumpWidget(_app(
+        WhatsAppSettingsSection(userId: 'u4', firestore: db, botNumber: '')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('whatsapp-link')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('whatsapp-connect')), findsNothing);
+    expect(find.text('Publishing from WhatsApp is coming soon.'), findsOneWidget);
+  });
+
+  testWidgets('falls back to the masked number when only last4 is stored',
+      (tester) async {
+    final db = FakeFirebaseFirestore();
+    await db.doc('users/u3/private/account').set({
+      'whatsapp': {'last4': '0029'},
+    });
+
+    await tester.pumpWidget(
+        _app(WhatsAppSettingsSection(userId: 'u3', firestore: db)));
     await tester.pumpAndSettle();
 
     expect(find.text('•••• ••0029'), findsOneWidget);

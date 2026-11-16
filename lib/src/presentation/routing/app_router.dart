@@ -7,6 +7,7 @@ import '../../domain/models/feed_post.dart';
 import '../../localization/generated/app_localizations.dart';
 import '../../utils/app_link_helper.dart';
 import '../screens/book_detail_screen.dart';
+import '../screens/whatsapp_link_screen.dart';
 import '../screens/collection_detail_screen.dart';
 import '../screens/category_books_screen.dart';
 import '../screens/conversation_screen.dart';
@@ -292,6 +293,16 @@ class CollaborationRequestArguments {
   const CollaborationRequestArguments({required this.bookId});
 
   final String bookId;
+}
+
+class WhatsAppLinkArguments {
+  const WhatsAppLinkArguments({required this.token});
+
+  /// One-time linking token from the bot's link. Kept in memory only.
+  final String token;
+
+  @override
+  String toString() => 'WhatsAppLinkArguments(token: <hidden>)';
 }
 
 class NotFoundArguments {
@@ -810,6 +821,13 @@ class AppRouter {
         return MaterialPageRoute(
           settings: routeSettings,
           builder: (_) => const LanguageSettingsScreen(),
+        );
+      case AppRoutes.whatsAppLink:
+        final args = resolvedArguments;
+        if (args is! WhatsAppLinkArguments) return _notFound(null, name);
+        return MaterialPageRoute(
+          settings: routeSettings,
+          builder: (_) => WhatsAppLinkScreen(token: args.token),
         );
       case AppRoutes.about:
         return MaterialPageRoute(
