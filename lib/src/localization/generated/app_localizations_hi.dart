@@ -2438,7 +2438,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String shareAppMessage(String link) {
-    return 'Wreadom पर सैकड़ों कहानियाँ पढ़ें और सुनें। अभी डाउनलोड करें: $link';
+    return 'Wreadom पर हज़ारों कहानियाँ पढ़ें और सुनें। अभी डाउनलोड करें: $link';
   }
 
   @override

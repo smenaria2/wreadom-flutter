@@ -1323,7 +1323,7 @@
   "rateReviewApp": "Rate & review",
   "copyAppLink": "Copy app link",
   "appLinkCopied": "App link copied to clipboard!",
-  "shareAppMessage": "Read and listen to hundreds of stories on Wreadom. Download now: {link}",
+  "shareAppMessage": "Read and listen to thousands of stories on Wreadom. Download now: {link}",
   "@shareAppMessage": {
     "placeholders": {
       "link": {

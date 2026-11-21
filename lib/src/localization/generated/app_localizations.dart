@@ -4253,7 +4253,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareAppMessage.
   ///
   /// In en, this message translates to:
-  /// **'Read and listen to hundreds of stories on Wreadom. Download now: {link}'**
+  /// **'Read and listen to thousands of stories on Wreadom. Download now: {link}'**
   String shareAppMessage(String link);
 
   /// No description provided for @contactUs.

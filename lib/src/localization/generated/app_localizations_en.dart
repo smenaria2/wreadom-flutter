@@ -2408,7 +2408,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shareAppMessage(String link) {
-    return 'Read and listen to hundreds of stories on Wreadom. Download now: $link';
+    return 'Read and listen to thousands of stories on Wreadom. Download now: $link';
   }
 
   @override

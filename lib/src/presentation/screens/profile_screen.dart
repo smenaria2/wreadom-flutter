@@ -266,7 +266,7 @@ class ProfileScreen extends ConsumerWidget {
       user: user,
       worksCount: worksCount,
       fallbackText:
-          'Follow $name on Wreadom.  Read and listen hundred of stories on Wreadom.\n\n${AppLinkHelper.user(user.id)}',
+          'Follow $name on Wreadom.  Read and listen to thousands of stories on Wreadom.\n\n${AppLinkHelper.user(user.id)}',
     );
   }
 }

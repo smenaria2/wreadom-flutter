@@ -50,11 +50,11 @@ String generateBookShareText({required Book book, required String link}) {
     final isArticle = book.contentType?.trim().toLowerCase() == 'article';
     final relation = isArticle ? 'का' : 'की';
     final authorPart = author.isNotEmpty ? '$author $relation ' : '';
-    return 'रीडम् पर $authorPart$type "${book.title}" पढ़ें। रीडम् पर सैकड़ों कहानियाँ पढ़ें और सुनें।$descPart\n\n$link';
+    return 'रीडम् पर $authorPart$type "${book.title}" पढ़ें। रीडम् पर हज़ारों कहानियाँ पढ़ें और सुनें।$descPart\n\n$link';
   }
 
   final authorPart = author.isNotEmpty ? ' by $author' : '';
-  return 'Read $type "${book.title}"$authorPart on Wreadom. Read and listen hundred of stories on Wreadom.$descPart\n\n$link';
+  return 'Read $type "${book.title}"$authorPart on Wreadom. Read and listen to thousands of stories on Wreadom.$descPart\n\n$link';
 }
 
 String generateChapterShareText({
@@ -72,9 +72,9 @@ String generateChapterShareText({
     final isArticle = book.contentType?.trim().toLowerCase() == 'article';
     final relation = isArticle ? 'का' : 'की';
     final authorPart = author.isNotEmpty ? '$author $relation ' : '';
-    return 'रीडम् पर $authorPart$type "${book.title}" का अध्याय "$chapterTitle" पढ़ें। रीडम् पर सैकड़ों कहानियाँ पढ़ें और सुनें।$descPart\n\n$link';
+    return 'रीडम् पर $authorPart$type "${book.title}" का अध्याय "$chapterTitle" पढ़ें। रीडम् पर हज़ारों कहानियाँ पढ़ें और सुनें।$descPart\n\n$link';
   }
 
   final authorPart = author.isNotEmpty ? ' by $author' : '';
-  return 'Read "$chapterTitle" of $type "${book.title}"$authorPart on Wreadom. Read and listen hundred of stories on Wreadom.$descPart\n\n$link';
+  return 'Read "$chapterTitle" of $type "${book.title}"$authorPart on Wreadom. Read and listen to thousands of stories on Wreadom.$descPart\n\n$link';
 }
