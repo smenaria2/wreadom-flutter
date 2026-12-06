@@ -117,6 +117,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get penName => 'लेखक नाम';
 
   @override
+  String get penNameHint =>
+      'लेखक नाम होने पर Wreadom पर हर जगह आपके नाम की जगह यही दिखेगा। आपकी प्रोफ़ाइल पर इसके नीचे आपका नाम भी दिखेगा।';
+
+  @override
   String get bio => 'परिचय';
 
   @override

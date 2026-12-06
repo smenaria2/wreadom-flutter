@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/models/app_notification.dart';
 import '../../domain/models/user_model.dart';
 import '../providers/notification_providers.dart';
+import '../../utils/user_name_formatter.dart';
 
 Future<void> createAppNotification(
   WidgetRef ref, {
@@ -23,7 +24,7 @@ Future<void> createAppNotification(
           AppNotification(
             userId: userId,
             actorId: actor.id,
-            actorName: actor.displayName ?? actor.username,
+            actorName: actor.publicName,
             actorPhotoURL: actor.photoURL,
             type: type,
             text: text,

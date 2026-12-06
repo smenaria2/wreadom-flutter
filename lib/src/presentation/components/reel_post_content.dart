@@ -256,8 +256,8 @@ class _ReviewContent extends StatelessWidget {
 
   String _resolveReviewerName() {
     for (final value in [
-      post.targetUserDisplayName,
       post.targetUserPenName,
+      post.targetUserDisplayName,
       post.targetUsername,
     ]) {
       final trimmed = value?.trim();

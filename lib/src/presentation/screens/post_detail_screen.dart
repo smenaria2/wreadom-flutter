@@ -23,6 +23,7 @@ import '../widgets/glass_scaffold.dart';
 import '../widgets/glass_surface.dart';
 import '../widgets/hindi_input_wrapper.dart';
 import 'static_info_screen.dart';
+import '../../utils/user_name_formatter.dart';
 
 const _postCommentsBannerAdUnitId = 'ca-app-pub-7031076798250177/8829012161';
 
@@ -592,7 +593,7 @@ class _InlineCommentsState extends ConsumerState<_InlineComments>
                   Expanded(
                     child: Text(
                       l10n.replyingTo(
-                        _replyingTo!.displayName ?? _replyingTo!.username,
+                        _replyingTo!.publicName,
                       ),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),

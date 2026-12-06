@@ -106,7 +106,11 @@ class _ProfileSettingsScreenState extends ConsumerState<ProfileSettingsScreen> {
                     const SizedBox(height: 12),
                     TextField(
                       controller: _penNameController,
-                      decoration: InputDecoration(labelText: l10n.penName),
+                      decoration: InputDecoration(
+                        labelText: l10n.penName,
+                        helperText: l10n.penNameHint,
+                        helperMaxLines: 3,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     TextField(

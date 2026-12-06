@@ -6,6 +6,7 @@ import 'package:librebook_flutter/src/presentation/providers/feed_providers.dart
 import 'package:librebook_flutter/src/presentation/routing/app_routes.dart';
 import 'package:librebook_flutter/src/presentation/widgets/glass_surface.dart';
 import 'package:librebook_flutter/src/presentation/widgets/resilient_profile_avatar.dart';
+import '../../utils/user_name_formatter.dart';
 
 class ReelsPreviewCarousel extends ConsumerWidget {
   const ReelsPreviewCarousel({super.key});
@@ -90,20 +91,7 @@ class ReelPreviewCard extends StatelessWidget {
         (post.id.hashCode).abs() % ReelsPreviewCarousel._gradientPresets.length;
     final gradient = ReelsPreviewCarousel._gradientPresets[gradientIndex];
 
-    String resolveName() {
-      if (post.penName != null && post.penName!.trim().isNotEmpty) {
-        return post.penName!.trim();
-      }
-      if (post.displayName != null && post.displayName!.trim().isNotEmpty) {
-        return post.displayName!.trim();
-      }
-      if (post.username.trim().isNotEmpty) {
-        return post.username.trim();
-      }
-      return 'Anonymous';
-    }
-
-    final displayName = resolveName();
+    final displayName = post.publicName;
     final initialLetter = displayName.isNotEmpty
         ? displayName.substring(0, 1).toUpperCase()
         : 'W';

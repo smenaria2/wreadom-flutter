@@ -13,6 +13,7 @@ import '../widgets/glass_scaffold.dart';
 import '../widgets/glass_surface.dart';
 import '../widgets/see_more_content_button.dart';
 import '../../utils/image_proxy_utils.dart';
+import '../../utils/user_name_formatter.dart';
 
 enum FollowListMode { followers, following }
 
@@ -127,13 +128,7 @@ class _FollowUserTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final displayName = user.displayName?.trim();
-    final penName = user.penName?.trim();
-    final name = displayName != null && displayName.isNotEmpty
-        ? displayName
-        : penName != null && penName.isNotEmpty
-        ? penName
-        : user.username;
+    final name = user.publicName;
     return GlassSurface(
       borderRadius: BorderRadius.circular(18),
       onTap: () => Navigator.of(context).pushNamed(

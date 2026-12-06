@@ -30,6 +30,7 @@ import '../widgets/glass_surface.dart';
 import '../widgets/resilient_profile_avatar.dart';
 import '../widgets/see_more_content_button.dart';
 import '../widgets/instagram_profile_link.dart';
+import '../../utils/user_name_formatter.dart';
 
 class PublicProfileScreen extends ConsumerWidget {
   const PublicProfileScreen({super.key, required this.userId});
@@ -82,7 +83,7 @@ class PublicProfileScreen extends ConsumerWidget {
               return CustomScrollView(
                 slivers: [
                   SliverAppBar(
-                    expandedHeight: 220,
+                    expandedHeight: 244,
                     pinned: true,
                     backgroundColor: Colors.transparent,
                     elevation: 0,
@@ -145,9 +146,6 @@ class PublicProfileScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          if ((user.penName ?? '').isNotEmpty) ...[
-                            Text(l10n.penNameValue(user.penName!)),
-                          ],
                           if ((user.bio ?? '').isNotEmpty) ...[
                             const SizedBox(height: 12),
                             _ExpandableBio(
@@ -352,11 +350,12 @@ class _PublicProfileMessageActionState
 }
 
 String _safePublicProfileDisplayName(UserModel user) {
-  for (final value in [user.displayName, user.penName, user.username]) {
-    final trimmed = value?.trim();
-    if (trimmed != null && trimmed.isNotEmpty) return trimmed;
-  }
-  return 'Reader';
+  return UserNameFormatter.formatAuthorName(
+    penName: user.penName,
+    displayName: user.displayName,
+    username: user.username,
+    fallback: 'Reader',
+  );
 }
 
 String _safePublicProfileInitial(String displayName) {
@@ -586,6 +585,7 @@ class _PublicProfileHeader extends StatelessWidget {
     final coverUrl = user.coverPhotoURL;
     final hasCover = coverUrl != null && coverUrl.isNotEmpty;
     final displayName = _safePublicProfileDisplayName(user);
+    final secondaryName = UserNameFormatter.secondaryName(user);
 
     final settings = context
         .dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
@@ -694,6 +694,21 @@ class _PublicProfileHeader extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (secondaryName.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        secondaryName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: hasCover
+                              ? Colors.white70
+                              : theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),

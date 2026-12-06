@@ -33,6 +33,7 @@ import 'book/shared_review_card.dart';
 import '../widgets/audio_post_player.dart';
 import 'audio_post_creator.dart';
 import '../widgets/feed_media_playable_card.dart';
+import '../../utils/user_name_formatter.dart';
 
 /// Maps post type â†’ accent colour
 Color _typeColor(String type, ColorScheme scheme) {
@@ -853,8 +854,8 @@ class _FeedPostCardState extends ConsumerState<FeedPostCard> {
                           ).colorScheme.primaryContainer,
                           child: post.userPhotoURL == null
                               ? Text(
-                                  post.username.isNotEmpty
-                                      ? post.username[0].toUpperCase()
+                                  post.publicName.isNotEmpty
+                                      ? post.publicName[0].toUpperCase()
                                       : '?',
                                   style: TextStyle(
                                     color: Theme.of(
@@ -871,7 +872,7 @@ class _FeedPostCardState extends ConsumerState<FeedPostCard> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                post.displayName ?? post.username,
+                                post.publicName,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 14,
@@ -1807,7 +1808,7 @@ class _CommentsSheetState extends ConsumerState<_CommentsSheet>
                       Expanded(
                         child: Text(
                           l10n.replyingTo(
-                            _replyingTo!.displayName ?? _replyingTo!.username,
+                            _replyingTo!.publicName,
                           ),
                           style: TextStyle(
                             fontSize: 12,

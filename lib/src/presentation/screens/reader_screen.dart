@@ -71,6 +71,7 @@ import '../utils/book_share_utils.dart';
 import '../utils/share_text_helper.dart';
 import '../widgets/adaptive_banner_ad.dart';
 import 'static_info_screen.dart';
+import '../../utils/user_name_formatter.dart';
 
 const double _readerBottomBarHeight = 60;
 // Hide/show of the reader chrome is instant: animating the blurred glass bars
@@ -3948,8 +3949,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                             Expanded(
                                               child: Text(
                                                 l10n.replyingTo(
-                                                  _replyingTo!.displayName ??
-                                                      _replyingTo!.username,
+                                                  _replyingTo!.publicName,
                                                 ),
                                                 style: TextStyle(
                                                   fontStyle: FontStyle.italic,

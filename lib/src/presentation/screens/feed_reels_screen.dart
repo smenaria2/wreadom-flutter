@@ -22,6 +22,7 @@ import '../routing/app_routes.dart';
 import '../routing/app_router.dart';
 import '../widgets/audio_post_player.dart';
 import '../widgets/report_dialog.dart';
+import '../../utils/user_name_formatter.dart';
 
 final Set<String> _reelGuideShownForSession = <String>{};
 
@@ -464,19 +465,7 @@ class _ReelPage extends ConsumerWidget {
         : const AsyncValue.data(null);
     final commentCount = post.commentCount ?? post.comments?.length ?? 0;
 
-    String resolveName() {
-      if (post.displayName != null && post.displayName!.trim().isNotEmpty) {
-        return post.displayName!.trim();
-      }
-      if (post.penName != null && post.penName!.trim().isNotEmpty) {
-        return post.penName!.trim();
-      }
-      if (post.username.trim().isNotEmpty) {
-        return post.username.trim();
-      }
-      return 'Anonymous';
-    }
-    final displayName = resolveName();
+    final displayName = post.publicName;
 
     return Semantics(
       label:
@@ -620,19 +609,7 @@ class _ReelOverlay extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final comment = latestComment.asData?.value;
 
-    String resolveName() {
-      if (post.displayName != null && post.displayName!.trim().isNotEmpty) {
-        return post.displayName!.trim();
-      }
-      if (post.penName != null && post.penName!.trim().isNotEmpty) {
-        return post.penName!.trim();
-      }
-      if (post.username.trim().isNotEmpty) {
-        return post.username.trim();
-      }
-      return 'Anonymous';
-    }
-    final displayName = resolveName();
+    final displayName = post.publicName;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 30, 10, 12),
@@ -669,7 +646,7 @@ class _ReelOverlay extends ConsumerWidget {
                       child: Text(
                         comment == null
                             ? l10n.beFirstToComment
-                            : '${comment.displayName ?? comment.penName ?? comment.username}: ${comment.text}',
+                            : '${comment.publicName}: ${comment.text}',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -711,9 +688,9 @@ class _ReelOverlay extends ConsumerWidget {
                                   ),
                             child: post.userPhotoURL == null
                                 ? Text(
-                                    post.username.isEmpty
+                                    post.publicName.isEmpty
                                         ? '?'
-                                        : post.username[0].toUpperCase(),
+                                        : post.publicName[0].toUpperCase(),
                                   )
                                 : null,
                           ),

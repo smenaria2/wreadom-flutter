@@ -30,8 +30,8 @@ class SharedReviewCard extends StatelessWidget {
 
   String _resolveReviewerName(FeedPost post, AppLocalizations l10n) {
     for (final value in [
-      post.targetUserDisplayName,
       post.targetUserPenName,
+      post.targetUserDisplayName,
       post.targetUsername,
     ]) {
       final trimmed = value?.trim();

@@ -16,6 +16,7 @@ import '../../utils/optimistic_mutation.dart';
 import '../../widgets/glass_surface.dart';
 import '../../widgets/hindi_input_wrapper.dart';
 import '../../widgets/modal_feedback_scope.dart';
+import '../../../utils/user_name_formatter.dart';
 
 class CommentReplySheet extends ConsumerStatefulWidget {
   const CommentReplySheet({
@@ -259,7 +260,7 @@ class _CommentReplySheetState extends ConsumerState<CommentReplySheet>
                 Expanded(
                   child: Text(
                     l10n.replyingTo(
-                      widget.comment.displayName ?? widget.comment.username,
+                      widget.comment.publicName,
                     ),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,

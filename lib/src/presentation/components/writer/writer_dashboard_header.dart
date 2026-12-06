@@ -10,6 +10,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/glass_surface.dart';
 import '../../../utils/image_proxy_utils.dart';
 import 'writer_rank_card.dart';
+import '../../../utils/user_name_formatter.dart';
 
 class WriterDashboardHeader extends ConsumerWidget {
   const WriterDashboardHeader({super.key});
@@ -78,7 +79,7 @@ class WriterDashboardHeader extends ConsumerWidget {
                             ),
                           ),
                           Text(
-                            user.penName ?? user.displayName ?? user.username,
+                            user.penName ?? user.publicName,
                             style: theme.textTheme.headlineMedium?.copyWith(
                               color: colorScheme.onSurface,
                               fontWeight: FontWeight.w700,

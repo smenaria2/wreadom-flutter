@@ -4,6 +4,7 @@ import 'package:librebook_flutter/src/localization/generated/app_localizations.d
 
 import '../../../domain/models/comment.dart';
 import '../../../utils/image_proxy_utils.dart';
+import '../../../utils/user_name_formatter.dart';
 
 /// Finds the top or latest review/comment for a specific chapter.
 Comment? findTopChapterReview(
@@ -84,15 +85,12 @@ class ChapterReviewTeaserCard extends StatelessWidget {
   });
 
   String _reviewerName(Comment comment, AppLocalizations l10n) {
-    for (final value in [
-      comment.displayName,
-      comment.penName,
-      comment.username,
-    ]) {
-      final trimmed = value?.trim();
-      if (trimmed != null && trimmed.isNotEmpty) return trimmed;
-    }
-    return l10n.unknownAuthor;
+    return UserNameFormatter.formatAuthorName(
+    penName: comment.penName,
+    displayName: comment.displayName,
+    username: comment.username,
+    fallback: l10n.unknownAuthor,
+  );
   }
 
   @override

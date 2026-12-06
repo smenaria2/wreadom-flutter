@@ -41,6 +41,7 @@ import '../components/profile/profile_share_card.dart';
 import '../components/profile/premium_ranks_widget.dart';
 import 'follow_list_screen.dart';
 import '../../utils/app_link_helper.dart';
+import '../../utils/user_name_formatter.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -78,7 +79,7 @@ class ProfileScreen extends ConsumerWidget {
                 return [
                   // Collapsible profile header
                   SliverAppBar(
-                    expandedHeight: 240,
+                    expandedHeight: 264,
                     pinned: true,
                     stretch: true,
                     elevation: 0,
@@ -283,11 +284,12 @@ class _ProfileTabBody extends StatelessWidget {
 }
 
 String _safeProfileDisplayName(UserModel user) {
-  for (final value in [user.displayName, user.penName, user.username]) {
-    final trimmed = value?.trim();
-    if (trimmed != null && trimmed.isNotEmpty) return trimmed;
-  }
-  return 'Reader';
+  return UserNameFormatter.formatAuthorName(
+    penName: user.penName,
+    displayName: user.displayName,
+    username: user.username,
+    fallback: 'Reader',
+  );
 }
 
 String _safeProfileInitial(String displayName) {
@@ -404,6 +406,7 @@ class _ProfileHeaderState extends ConsumerState<_ProfileHeader> {
     final coverUrl = user.coverPhotoURL;
     final hasCover = coverUrl != null && coverUrl.isNotEmpty;
     final displayName = _safeProfileDisplayName(user);
+    final secondaryName = UserNameFormatter.secondaryName(user);
     final initial = _safeProfileInitial(displayName);
     final settings = context
         .dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
@@ -566,6 +569,17 @@ class _ProfileHeaderState extends ConsumerState<_ProfileHeader> {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
+                    if (secondaryName.isNotEmpty)
+                      Text(
+                        secondaryName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                   ],
                 ),
               ),

@@ -314,6 +314,12 @@ abstract class AppLocalizations {
   /// **'Pen Name'**
   String get penName;
 
+  /// No description provided for @penNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When set, your pen name is shown everywhere on Wreadom instead of your name. Your profile shows your name under it.'**
+  String get penNameHint;
+
   /// No description provided for @bio.
   ///
   /// In en, this message translates to:

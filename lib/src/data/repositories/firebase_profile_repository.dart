@@ -6,6 +6,7 @@ import '../../domain/repositories/profile_repository.dart';
 import '../utils/firestore_utils.dart';
 import '../utils/profile_search_utils.dart';
 import '../services/user_private_account_service.dart';
+import '../../utils/user_name_formatter.dart';
 
 class FirebaseProfileRepository implements ProfileRepository {
   FirebaseProfileRepository({FirebaseFirestore? firestore})
@@ -142,8 +143,8 @@ class FirebaseProfileRepository implements ProfileRepository {
 
     final results = byId.values.toList()
       ..sort((a, b) {
-        final aName = (a.displayName ?? a.username).toLowerCase();
-        final bName = (b.displayName ?? b.username).toLowerCase();
+        final aName = (a.publicName).toLowerCase();
+        final bName = (b.publicName).toLowerCase();
         final q = term.toLowerCase();
         final aStarts = aName.startsWith(q);
         final bStarts = bName.startsWith(q);

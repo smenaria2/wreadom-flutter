@@ -21,6 +21,7 @@ import '../widgets/hindi_input_wrapper.dart';
 import 'book_detail_screen.dart';
 import '../../utils/map_utils.dart';
 import '../../utils/image_proxy_utils.dart';
+import '../../utils/user_name_formatter.dart';
 
 class DiscoveryScreen extends ConsumerStatefulWidget {
   const DiscoveryScreen({super.key});
@@ -541,7 +542,7 @@ class _AuthorProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final displayName = author.displayName ?? author.penName ?? author.username;
+    final displayName = author.publicName;
     final initial = displayName.trim().isNotEmpty
         ? displayName.trim().characters.first.toUpperCase()
         : '?';

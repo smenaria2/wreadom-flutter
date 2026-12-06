@@ -15,6 +15,7 @@ import '../../utils/image_proxy_utils.dart';
 import 'generated_book_cover.dart';
 import 'book/comment_share_preview_sheet.dart';
 import 'portrait_review_card.dart';
+import '../../utils/user_name_formatter.dart';
 
 Future<void> shareReviewCard(
   BuildContext context, {
@@ -689,11 +690,12 @@ class ReviewCardAvatar extends StatelessWidget {
 }
 
 String _reviewerName(FeedPost post) {
-  for (final value in [post.displayName, post.penName, post.username]) {
-    final trimmed = value?.trim();
-    if (trimmed != null && trimmed.isNotEmpty) return trimmed;
-  }
-  return 'Wreadom';
+  return UserNameFormatter.formatAuthorName(
+    penName: post.penName,
+    displayName: post.displayName,
+    username: post.username,
+    fallback: 'Wreadom',
+  );
 }
 
 FeedPost _postFromComment(Comment comment, String? bookCover) {

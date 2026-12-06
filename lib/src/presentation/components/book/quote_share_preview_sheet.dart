@@ -10,6 +10,7 @@ import '../../providers/auth_providers.dart';
 import '../../providers/feed_providers.dart';
 import '../../utils/book_author_utils.dart';
 import '../../widgets/modal_feedback_scope.dart';
+import '../../../utils/user_name_formatter.dart';
 
 class QuoteSharePreviewSheet extends ConsumerStatefulWidget {
   final Book book;
@@ -87,6 +88,7 @@ class _QuoteSharePreviewSheetState
         userId: user.id,
         username: user.username,
         displayName: user.displayName,
+        penName: user.penName,
         userPhotoURL: user.photoURL,
         type: 'quote',
         bookId: widget.book.id,

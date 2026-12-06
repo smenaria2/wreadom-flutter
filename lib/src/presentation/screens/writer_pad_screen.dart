@@ -50,6 +50,7 @@ import '../controllers/hindi_transliteration_controller.dart';
 import '../widgets/writer_hindi_suggestion_bar.dart';
 import '../../data/services/cover_image_service.dart';
 import '../../data/services/image_upload_service.dart';
+import '../../utils/user_name_formatter.dart';
 
 const _chatGptHindiEditPrompt =
     '''You are a professional Hindi Text Editor. Your role is to refine and correct Hindi text while preserving the writer's original intent and style.
@@ -873,13 +874,8 @@ class _WriterPadScreenState extends ConsumerState<WriterPadScreen>
     }
   }
 
-  String _displayNameForLock(UserModel user) {
-    final displayName = user.displayName?.trim();
-    if (displayName != null && displayName.isNotEmpty) return displayName;
-    final penName = user.penName?.trim();
-    if (penName != null && penName.isNotEmpty) return penName;
-    return user.username.trim().isEmpty ? 'Co-author' : user.username.trim();
-  }
+  String _displayNameForLock(UserModel user) =>
+      UserNameFormatter.formatUserDisplayName(user, fallback: 'Co-author');
 
   @override
   void dispose() {
@@ -3794,7 +3790,7 @@ class _WriterPadScreenState extends ConsumerState<WriterPadScreen>
         ? existingBook!.authorId!.trim()
         : user.id;
     final primaryAuthorName = primaryAuthorId == user.id
-        ? (user.displayName ?? user.username)
+        ? (user.publicName)
         : existingBook?.authors.firstOrNull?.name.trim().isNotEmpty == true
         ? existingBook!.authors.first.name.trim()
         : 'Author';
@@ -3963,7 +3959,7 @@ class _WriterPadScreenState extends ConsumerState<WriterPadScreen>
       return certificateTopic == normalizedTopic ||
           certificateTopic.isEmpty && leaf == existingCertificate;
     });
-    final participantName = (user.displayName ?? user.penName ?? user.username)
+    final participantName = (user.publicName)
         .trim();
     final certificateIssuedAt = status == 'published'
         ? issuedAt ?? now
@@ -4367,13 +4363,8 @@ class _WriterPadScreenState extends ConsumerState<WriterPadScreen>
         .join(' ');
   }
 
-  String _profileName(UserModel profile) {
-    final displayName = profile.displayName?.trim();
-    if (displayName != null && displayName.isNotEmpty) return displayName;
-    final penName = profile.penName?.trim();
-    if (penName != null && penName.isNotEmpty) return penName;
-    return profile.username.trim().isEmpty ? 'Author' : profile.username.trim();
-  }
+  String _profileName(UserModel profile) =>
+      UserNameFormatter.formatUserDisplayName(profile, fallback: 'Author');
 }
 
 class _CollabWarningCard extends StatelessWidget {

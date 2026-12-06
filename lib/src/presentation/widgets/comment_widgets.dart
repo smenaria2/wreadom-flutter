@@ -22,6 +22,7 @@ import '../utils/optimistic_mutation.dart';
 import '../widgets/report_dialog.dart';
 import '../widgets/modal_feedback_scope.dart';
 import '../widgets/audio_comment_player.dart';
+import '../../utils/user_name_formatter.dart';
 
 class CommentTile extends ConsumerStatefulWidget {
   const CommentTile({
@@ -317,7 +318,7 @@ class _CommentTileState extends ConsumerState<CommentTile> {
                 item.reply != null;
           }).toList();
 
-    final name = comment.displayName ?? comment.username;
+    final name = comment.publicName;
     final user = ref.watch(currentUserProvider).asData?.value;
     final liked =
         _liked ??
@@ -1041,7 +1042,7 @@ class _ReplyTileState extends ConsumerState<ReplyTile> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final reply = widget.reply;
-    final name = reply.displayName ?? reply.username;
+    final name = reply.publicName;
     final user = ref.watch(currentUserProvider).asData?.value;
     final liked =
         _liked ??

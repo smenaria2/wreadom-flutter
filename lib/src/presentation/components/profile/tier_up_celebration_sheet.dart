@@ -9,6 +9,7 @@ import '../../../utils/tier_utils.dart';
 import '../../providers/tier_progress_provider.dart';
 import '../../routing/app_router.dart';
 import '../../routing/app_routes.dart';
+import '../../../utils/user_name_formatter.dart';
 
 Future<void> showTierUpCelebration(
   BuildContext context, {
@@ -38,7 +39,7 @@ Future<void> showTierUpCelebration(
             targetUserReaderPoints: user.readerPoints,
             targetUserReaderRank: user.readerRank,
             targetUserDisplayName:
-                user.displayName ?? user.penName ?? user.username,
+                user.publicName,
             targetUserPhotoUrl: user.photoURL,
           ),
         );

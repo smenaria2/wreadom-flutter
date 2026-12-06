@@ -22,6 +22,7 @@ import '../widgets/auth_required_view.dart';
 import '../widgets/glass_surface.dart';
 import '../widgets/hindi_input_wrapper.dart';
 import '../../utils/app_snackbar.dart';
+import '../../utils/user_name_formatter.dart';
 
 Future<void> showCreatePostSheet(
   BuildContext context, {
@@ -461,7 +462,7 @@ class _CreatePostSheetState extends ConsumerState<_CreatePostSheet> {
     final user = currentUserAsync.asData?.value;
     final photoUrl = user?.photoURL;
     final name =
-        user?.displayName ?? user?.penName ?? user?.username ?? 'Reader';
+        user?.publicName ?? 'Reader';
 
     // Loading state
     if (currentUserAsync.isLoading) {

@@ -23,6 +23,7 @@ import '../routing/writer_pad_mode.dart';
 import '../widgets/agaaz_topic_info_dialog.dart';
 import '../widgets/glass_scaffold.dart';
 import '../widgets/glass_surface.dart';
+import '../../utils/user_name_formatter.dart';
 
 class DailyTopicArguments {
   const DailyTopicArguments({this.topicId, this.topic});
@@ -418,9 +419,7 @@ class _DailyTopicBodyState extends ConsumerState<_DailyTopicBody> {
                                     ? null
                                     : () => _downloadCertificate(
                                         userName:
-                                            user.displayName ??
-                                            user.penName ??
-                                            user.username,
+                                            user.publicName,
                                         userPhotoUrl: user.photoURL,
                                         userBook: participantBook,
                                       ),
@@ -562,7 +561,7 @@ class _DailyTopicBodyState extends ConsumerState<_DailyTopicBody> {
             child: ParticipationCertificate(
               userName: userAsync.maybeWhen(
                 data: (user) =>
-                    user?.displayName ?? user?.penName ?? user?.username ?? '',
+                    user?.publicName ?? '',
                 orElse: () => '',
               ),
               userPhotoUrl: userAsync.maybeWhen(

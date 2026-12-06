@@ -7,6 +7,7 @@ import '../../../utils/app_haptics.dart';
 import '../../providers/auth_providers.dart';
 import '../../providers/feed_providers.dart';
 import '../../utils/book_author_utils.dart';
+import '../../../utils/user_name_formatter.dart';
 
 class QuoteSheet extends ConsumerStatefulWidget {
   final Book book;
@@ -49,6 +50,7 @@ class _QuoteSheetState extends ConsumerState<QuoteSheet> {
         userId: user.id,
         username: user.username,
         displayName: user.displayName,
+        penName: user.penName,
         userPhotoURL: user.photoURL,
         type: 'quote',
         bookId: widget.book.id,

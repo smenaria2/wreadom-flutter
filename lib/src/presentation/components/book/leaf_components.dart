@@ -38,6 +38,7 @@ import '../../widgets/secure_audio_player.dart';
 import '../../widgets/see_more_content_button.dart';
 import 'certificate_leaf_viewer.dart';
 import '../../../utils/app_snackbar.dart';
+import '../../../utils/user_name_formatter.dart';
 
 const int maxBookLeaves = 4;
 // Match the createBookLeaf function, which counts words.
@@ -1426,10 +1427,12 @@ class _QuestionAnswerPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final answerer = [answer.displayName, answer.penName, answer.username]
-        .map((value) => value?.trim())
-        .whereType<String>()
-        .firstWhere((value) => value.isNotEmpty, orElse: () => answer.username);
+    final answerer = UserNameFormatter.formatAuthorName(
+      penName: answer.penName,
+      displayName: answer.displayName,
+      username: answer.username,
+      fallback: answer.username,
+    );
     return GlassSurface(
       borderRadius: BorderRadius.circular(14),
       onTap: answer.id == null

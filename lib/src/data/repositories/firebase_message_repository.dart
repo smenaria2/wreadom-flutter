@@ -6,6 +6,7 @@ import '../../domain/models/user_model.dart';
 import '../../domain/repositories/message_repository.dart';
 import '../utils/firestore_utils.dart';
 import '../../utils/map_utils.dart';
+import '../../utils/user_name_formatter.dart';
 
 class FirebaseMessageRepository implements MessageRepository {
   FirebaseMessageRepository({FirebaseFirestore? firestore})
@@ -101,7 +102,7 @@ class FirebaseMessageRepository implements MessageRepository {
       senderId: sender.id,
       messageDataBuilder: (now) => {
         'senderId': sender.id,
-        'senderName': sender.displayName ?? sender.username,
+        'senderName': sender.publicName,
         'senderPhotoURL': sender.photoURL,
         'text': text,
         'timestamp': now,
@@ -129,7 +130,7 @@ class FirebaseMessageRepository implements MessageRepository {
       senderId: sender.id,
       messageDataBuilder: (now) => {
         'senderId': sender.id,
-        'senderName': sender.displayName ?? sender.username,
+        'senderName': sender.publicName,
         'senderPhotoURL': sender.photoURL,
         'text': previewText,
         'timestamp': now,

@@ -9,6 +9,7 @@ import '../../../utils/upi_launcher.dart';
 import '../../../utils/upi_link_builder.dart';
 import '../../providers/auth_providers.dart';
 import '../../providers/support_providers.dart';
+import '../../../utils/user_name_formatter.dart';
 
 /// Bottom sheet that lets a reader pay an author directly via UPI and then
 /// record "I've paid" so they appear in the author's supporters list.
@@ -131,8 +132,7 @@ class _SupportAuthorSheetState extends ConsumerState<SupportAuthorSheet> {
       messenger.showSnackBar(SnackBar(content: Text(l10n.supportInvalidUtr)));
       return;
     }
-    final displayName = (user.displayName ?? '').trim();
-    final name = displayName.isNotEmpty ? displayName : user.username;
+    final name = user.publicName;
 
     setState(() => _submitting = true);
     try {

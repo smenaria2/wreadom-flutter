@@ -17,6 +17,7 @@ import '../widgets/glass_scaffold.dart';
 import '../widgets/glass_surface.dart';
 import '../widgets/see_more_content_button.dart';
 import '../../utils/image_proxy_utils.dart';
+import '../../utils/user_name_formatter.dart';
 
 class MessagesScreen extends ConsumerWidget {
   const MessagesScreen({super.key});
@@ -94,8 +95,7 @@ class MessagesScreen extends ConsumerWidget {
                       final other = conversation.participantDetails[otherId];
                       final title =
                           conversation.name ??
-                          other?.displayName ??
-                          other?.username ??
+                          other?.publicName ??
                           l10n.conversation;
                       final photoUrl = other?.photoURL?.trim();
                       return _ConversationSwipeShell(
@@ -302,15 +302,12 @@ class _EmptyMessagesSuggestionsState
   }
 
   String _profileName(UserModel profile) {
-    for (final value in [
-      profile.displayName,
-      profile.penName,
-      profile.username,
-    ]) {
-      final trimmed = value?.trim();
-      if (trimmed != null && trimmed.isNotEmpty) return trimmed;
-    }
-    return profile.username;
+    return UserNameFormatter.formatAuthorName(
+    penName: profile.penName,
+    displayName: profile.displayName,
+    username: profile.username,
+    fallback: profile.username,
+  );
   }
 }
 

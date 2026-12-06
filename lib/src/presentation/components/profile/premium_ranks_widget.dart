@@ -11,6 +11,7 @@ import '../../routing/app_router.dart';
 import '../../routing/app_routes.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/glass_surface.dart';
+import '../../../utils/user_name_formatter.dart';
 
 class PremiumRanksWidget extends StatefulWidget {
   const PremiumRanksWidget({
@@ -138,9 +139,7 @@ class _PremiumRanksWidgetState extends State<PremiumRanksWidget> {
         targetUserReaderPoints: widget.user.readerPoints,
         targetUserReaderRank: widget.user.readerRank,
         targetUserDisplayName:
-            widget.user.displayName ??
-            widget.user.penName ??
-            widget.user.username,
+            widget.user.publicName,
         targetUserPhotoUrl: widget.user.photoURL,
       ),
     );

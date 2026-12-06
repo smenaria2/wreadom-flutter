@@ -38,6 +38,7 @@
   "profileSettings": "Profile Settings",
   "displayName": "Display Name",
   "penName": "Pen Name",
+  "penNameHint": "When set, your pen name is shown everywhere on Wreadom instead of your name. Your profile shows your name under it.",
   "bio": "Bio",
   "instagram": "Instagram",
   "instagramProfile": "Instagram profile",

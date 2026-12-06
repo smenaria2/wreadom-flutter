@@ -117,6 +117,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get penName => 'Pen Name';
 
   @override
+  String get penNameHint =>
+      'When set, your pen name is shown everywhere on Wreadom instead of your name. Your profile shows your name under it.';
+
+  @override
   String get bio => 'Bio';
 
   @override

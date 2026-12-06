@@ -39,6 +39,7 @@ import '../components/home_series_section.dart';
 import '../components/interactive_features_sheet.dart';
 import '../components/book/book_card_meta_tags.dart';
 import '../components/book/book_card_metrics_row.dart';
+import '../../utils/user_name_formatter.dart';
 
 bool _isInitialHomepageLoad(AsyncValue<dynamic> value) {
   return value.isLoading && !value.hasValue;
@@ -1338,14 +1339,7 @@ class _AuthorsSectionState extends ConsumerState<_AuthorsSection> {
                     itemBuilder: (context, index) {
                       final ranked = rankedAuthors[index];
                       final author = ranked.author;
-                      final displayName = author.displayName;
-                      final penName = author.penName;
-                      final name =
-                          (displayName != null && displayName.isNotEmpty)
-                          ? displayName
-                          : (penName != null && penName.isNotEmpty)
-                          ? penName
-                          : author.username;
+                      final name = author.publicName;
                       final initial = _initialForName(name);
                       return InkWell(
                         borderRadius: BorderRadius.circular(12),
@@ -1495,9 +1489,7 @@ class _AudioPostRecordCardState extends ConsumerState<_AudioPostRecordCard> {
         : widget.post.text.trim();
     final subtitle =
         widget.post.bookTitle ??
-        widget.post.displayName ??
-        widget.post.penName ??
-        widget.post.username;
+        widget.post.publicName;
 
     return SizedBox(
       width: 136,
@@ -2062,19 +2054,7 @@ class _FogBlock extends StatelessWidget {
 class _AuthorSpotlight extends ConsumerWidget {
   const _AuthorSpotlight();
 
-  String _authorName(UserModel author) {
-    final displayName = author.displayName;
-    if (displayName != null && displayName.trim().isNotEmpty) {
-      return displayName.trim();
-    }
-
-    final penName = author.penName;
-    if (penName != null && penName.trim().isNotEmpty) {
-      return penName.trim();
-    }
-
-    return author.username;
-  }
+  String _authorName(UserModel author) => author.publicName;
 
   void _openAuthorProfile(BuildContext context, UserModel author) {
     Navigator.of(context).pushNamed(

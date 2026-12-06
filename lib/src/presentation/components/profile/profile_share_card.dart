@@ -11,6 +11,7 @@ import '../../../domain/models/user_model.dart';
 import '../../../utils/app_link_helper.dart';
 import '../../../utils/format_utils.dart';
 import '../../../utils/image_proxy_utils.dart';
+import '../../../utils/user_name_formatter.dart';
 
 Future<void> shareUserProfileCard(
   BuildContext context, {
@@ -425,13 +426,7 @@ class _CardStat extends StatelessWidget {
   }
 }
 
-String _displayName(UserModel user) {
-  final displayName = user.displayName?.trim();
-  if (displayName != null && displayName.isNotEmpty) return displayName;
-  final penName = user.penName?.trim();
-  if (penName != null && penName.isNotEmpty) return penName;
-  return user.username;
-}
+String _displayName(UserModel user) => user.publicName;
 
 String _safeFilePart(String value) {
   final safe = value

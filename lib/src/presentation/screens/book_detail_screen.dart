@@ -50,6 +50,7 @@ import '../../utils/app_link_helper.dart';
 import '../utils/book_share_utils.dart';
 import '../utils/share_text_helper.dart';
 import '../components/book/book_detail_meta_section.dart';
+import '../../utils/user_name_formatter.dart';
 
 class BookDetailScreen extends ConsumerStatefulWidget {
   const BookDetailScreen({
@@ -940,8 +941,7 @@ class _BookDetailBody extends ConsumerWidget {
                                   conversation.participantDetails[otherId];
                               final title =
                                   conversation.name ??
-                                  other?.displayName ??
-                                  other?.username ??
+                                  other?.publicName ??
                                   l10n.conversation;
                               return ListTile(
                                 leading: CircleAvatar(
