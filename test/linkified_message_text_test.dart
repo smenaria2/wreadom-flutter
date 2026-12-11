@@ -48,6 +48,29 @@ void main() {
       );
     });
 
+    test('keeps a closing bracket that belongs to the link', () {
+      expect(
+        splitMessageLinks(
+          'Read https://en.wikipedia.org/wiki/Set_(mathematics) today',
+        ),
+        const [
+          MessageTextSegment.text('Read '),
+          MessageTextSegment.link(
+            'https://en.wikipedia.org/wiki/Set_(mathematics)',
+          ),
+          MessageTextSegment.text(' today'),
+        ],
+      );
+    });
+
+    test('drops a closing bracket that wraps the link', () {
+      expect(splitMessageLinks('(see https://wreadom.in/help)'), const [
+        MessageTextSegment.text('(see '),
+        MessageTextSegment.link('https://wreadom.in/help'),
+        MessageTextSegment.text(')'),
+      ]);
+    });
+
     test('ignores a bare scheme', () {
       expect(splitMessageLinks('see https:// later'), const [
         MessageTextSegment.text('see https:// later'),

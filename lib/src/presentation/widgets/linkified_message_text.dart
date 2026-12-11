@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../utils/app_link_helper.dart';
 import '../../utils/external_browser_launcher.dart';
 import '../routing/app_router.dart';
+import '../routing/app_routes.dart';
 
 /// One piece of a message: plain text, or a web link that can be tapped.
 @immutable
@@ -31,6 +32,23 @@ class MessageTextSegment {
 final RegExp _linkPattern = RegExp(r'https?://[^\s<>"]+', caseSensitive: false);
 const String _trailingPunctuation = '.,!?;:)]}\'"';
 
+const Map<String, String> _bracketPairs = {')': '(', ']': '[', '}': '{'};
+
+/// True when [link] ends in a closing bracket that matches an opening one in
+/// the link itself, as in a Wikipedia link ending in "_(mathematics)".
+bool _closesBracketInLink(String link) {
+  final close = link[link.length - 1];
+  final open = _bracketPairs[close];
+  if (open == null) return false;
+  var opens = 0;
+  var closes = 0;
+  for (final char in link.split('')) {
+    if (char == open) opens++;
+    if (char == close) closes++;
+  }
+  return opens >= closes;
+}
+
 /// Splits [text] into plain text and http(s) links. Punctuation that ends a
 /// sentence right after a link stays as text, so "see https://x.com." links
 /// only "https://x.com".
@@ -40,7 +58,8 @@ List<MessageTextSegment> splitMessageLinks(String text) {
   for (final match in _linkPattern.allMatches(text)) {
     var link = match.group(0)!;
     while (link.isNotEmpty &&
-        _trailingPunctuation.contains(link[link.length - 1])) {
+        _trailingPunctuation.contains(link[link.length - 1]) &&
+        !_closesBracketInLink(link)) {
       link = link.substring(0, link.length - 1);
     }
     final scheme = link.indexOf('://');
@@ -90,6 +109,24 @@ class _LinkifiedMessageTextState extends State<LinkifiedMessageText> {
   }
 
   Future<void> _openLink(String link) async {
+    final uri = Uri.tryParse(link);
+    if (uri == null) return;
+
+    // Same order as the app's deep-link handler: WhatsApp pairing links open
+    // the in-app linking screen, then `?open=web` links go to the browser.
+    final whatsAppToken = AppLinkHelper.whatsAppLinkToken(uri);
+    if (whatsAppToken != null) {
+      await Navigator.of(context).pushNamed(
+        AppRoutes.whatsAppLink,
+        arguments: WhatsAppLinkArguments(token: whatsAppToken),
+      );
+      return;
+    }
+    if (AppLinkHelper.wantsExternalWeb(uri)) {
+      await ExternalBrowserLauncher.open(uri);
+      return;
+    }
+
     final settings = AppRouter.routeSettingsForAppLink(link);
     if (settings?.name != null) {
       await Navigator.of(
@@ -98,8 +135,6 @@ class _LinkifiedMessageTextState extends State<LinkifiedMessageText> {
       return;
     }
 
-    final uri = Uri.tryParse(link);
-    if (uri == null) return;
     final isWreadom =
         uri.host == AppLinkHelper.host || uri.host == AppLinkHelper.wwwHost;
     if (isWreadom) {
