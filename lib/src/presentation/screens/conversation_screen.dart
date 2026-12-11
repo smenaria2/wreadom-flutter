@@ -17,6 +17,7 @@ import '../utils/error_message_utils.dart';
 import '../utils/message_display_utils.dart';
 import '../widgets/glass_scaffold.dart';
 import '../widgets/glass_surface.dart';
+import '../widgets/linkified_message_text.dart';
 import '../widgets/see_more_content_button.dart';
 
 class ConversationScreen extends ConsumerStatefulWidget {
@@ -767,7 +768,7 @@ class _MessageBubble extends StatelessWidget {
             if (message.type == 'story' && message.storyData != null)
               _StoryMessageCard(story: message.storyData!)
             else
-              Text(message.text ?? ''),
+              LinkifiedMessageText(message.text ?? ''),
             const SizedBox(height: 5),
             Text(
               FormatUtils.relativeTime(message.timestamp),
