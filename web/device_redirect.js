@@ -71,11 +71,14 @@
 
     // The app handles https://wreadom.in links (see AndroidManifest.xml), so
     // ask Chrome to open the same path there. Chrome falls back to the Play
-    // Store when the app is not installed. The hash is dropped because the
-    // intent URI uses '#' for its own parameters.
+    // Store when the app is not installed. The hash (e.g. /#/book/123) is
+    // kept: Android's Intent.parseUri splits on the last '#', so an earlier
+    // '#' stays part of the link the app receives.
     params.delete('stay');
     const query = params.toString();
-    const appPath = window.location.pathname + (query ? '?' + query : '');
+    const appPath =
+      window.location.pathname + (query ? '?' + query : '') +
+      window.location.hash;
     const intentUrl =
       'intent://wreadom.in' + appPath +
       '#Intent;scheme=https;package=in.wreadom.app;' +
