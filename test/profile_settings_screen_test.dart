@@ -182,8 +182,13 @@ Future<void> _tapSaveSettings(WidgetTester tester) async {
 }
 
 Future<void> _scrollUntilTextVisible(WidgetTester tester, String text) async {
-  final offstageTextFinder = find.text(text, skipOffstage: false);
-  await tester.ensureVisible(offstageTextFinder);
+  // The settings ListView builds children lazily, so a widget far below the
+  // fold may not exist yet; scroll until it is built and visible.
+  await tester.scrollUntilVisible(
+    find.text(text),
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
   await tester.pumpAndSettle();
   expect(find.text(text), findsOneWidget);
 }
